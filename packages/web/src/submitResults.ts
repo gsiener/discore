@@ -10,9 +10,9 @@ const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as
 
 const dialog = el<HTMLDialogElement>('submit-dialog');
 const form = el<HTMLFormElement>('submit-form');
-const openBtn = el<HTMLButtonElement>('submit-open');
+const openBtns = document.querySelectorAll<HTMLButtonElement>('[data-submit-open]');
 
-if (dialog && form && openBtn) {
+if (dialog && form && openBtns.length) {
   const message = el<HTMLTextAreaElement>('submit-message')!;
   const division = el<HTMLSelectElement>('submit-division')!;
   const contact = el<HTMLInputElement>('submit-contact')!;
@@ -26,12 +26,13 @@ if (dialog && form && openBtn) {
     status.dataset.state = error ? 'error' : text ? 'ok' : '';
   };
 
-  openBtn.addEventListener('click', () => {
+  const open = () => {
     setStatus('');
     openedAt = Date.now();
     dialog.showModal();
     message.focus();
-  });
+  };
+  openBtns.forEach((b) => b.addEventListener('click', open));
   el('submit-cancel')?.addEventListener('click', () => dialog.close());
 
   form.addEventListener('submit', async (event) => {

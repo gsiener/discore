@@ -4,7 +4,7 @@ const submitResults = vi.fn(async () => {});
 vi.mock('./api/gameClient.js', () => ({ submitResults }));
 
 const SKELETON = `
-<button id="submit-open"></button>
+<button id="submit-open" data-submit-open></button>
 <dialog id="submit-dialog"><form id="submit-form">
   <textarea id="submit-message"></textarea>
   <select id="submit-division"><option value="">x</option><option value="girls">g</option></select>

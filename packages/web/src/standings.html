@@ -22,7 +22,7 @@
         <div class="rk-nav-right">
           <input id="header-search" class="rk-search" type="search" placeholder="Search teams..." aria-label="Search teams" />
           <div class="nav-links">
-            <button id="submit-open" class="nav-link rk-link-btn" type="button">Submit results</button>
+            <button id="submit-open" data-submit-open class="nav-link rk-link-btn" type="button">Submit results</button>
             <a href="/simulate.html" class="nav-link">Simulate</a>
             <a href="/lab.html" class="nav-link">Lab</a>
           </div>
@@ -108,7 +108,10 @@
         </div>
 
         <div id="tournaments-view" class="hidden">
-          <h2 class="rk-results-title">Tournaments &amp; results</h2>
+          <div class="rk-results-head">
+            <h2 class="rk-results-title">Tournaments &amp; results</h2>
+            <button type="button" class="rk-toggle rk-toggle-primary" data-submit-open>Submit Results</button>
+          </div>
           <div id="tournaments-body" class="rk-tournament-list"></div>
         </div>
 
