@@ -27,6 +27,13 @@ binding = "DB"
 database_name = "scorebot"
 database_id = "bace02d0-5f6c-49d9-99c0-4a28d7b9a83b"
 
+# Email binding: mails results submissions from the standings page to
+# SUBMISSION_TO. Sends from SUBMISSION_FROM, which must be on a domain/subdomain
+# with Cloudflare Email Sending enabled. Do NOT enable Email Routing on the
+# kcuda.org root: its MX records point at Google Workspace.
+[[send_email]]
+name = "SUBMISSIONS_EMAIL"
+
 # KV namespace for caching (optional)
 # [[kv_namespaces]]
 # binding = "CACHE"
@@ -35,3 +42,5 @@ database_id = "bace02d0-5f6c-49d9-99c0-4a28d7b9a83b"
 # Environment variables (use .dev.vars for local development)
 [vars]
 ENVIRONMENT = "production"
+SUBMISSION_TO = "graham@kcuda.org"
+SUBMISSION_FROM = "results@mail.kcuda.org"

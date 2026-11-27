@@ -4,6 +4,9 @@
     "outDir": "./dist",
     "rootDir": "./src",
     "types": ["@cloudflare/workers-types"],
+    "paths": {
+      "mimetext/browser": ["../../node_modules/mimetext/dist/entrypoints/browser.d.ts"]
+    },
     "noEmit": true,
     "composite": false,
     "incremental": false

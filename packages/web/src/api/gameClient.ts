@@ -34,6 +34,26 @@ export function selectedSeason(search: string = window.location.search): string 
   return currentSeason();
 }
 
+export interface ResultsSubmission {
+  message: string;
+  contact?: string;
+  division?: 'boys' | 'girls';
+  season?: string;
+  /** Honeypot: must stay empty for humans. */
+  website?: string;
+  elapsedMs?: number;
+}
+
+/** Emails a results link / free-text note to the maintainer. */
+export async function submitResults(submission: ResultsSubmission): Promise<void> {
+  const response = await fetch(`${API_BASE_URL}/submissions`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(submission),
+  });
+  if (!response.ok) throw new Error('Failed to submit results');
+}
+
 export async function fetchGames(limit = 100): Promise<GameSummary[]> {
   const response = await fetch(`${API_BASE_URL}/games?limit=${limit}`);
   if (!response.ok) throw new Error('Failed to fetch games');

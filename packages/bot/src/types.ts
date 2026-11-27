@@ -11,6 +11,13 @@ export interface Env {
   // D1 Database
   DB: D1Database;
 
+  // Email binding used to mail results submissions to the maintainer
+  SUBMISSIONS_EMAIL: SendEmail;
+
   // Environment variables
   ENVIRONMENT: string;
+  // Recipient of results submissions
+  SUBMISSION_TO: string;
+  // Sender on a domain with Cloudflare Email Sending enabled
+  SUBMISSION_FROM: string;
 }

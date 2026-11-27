@@ -34,7 +34,7 @@ async function build() {
       target: 'es2022',
       // `cloudflare:workers` is provided by the Workers runtime — keep it
       // external so workerd resolves it instead of esbuild trying to bundle it.
-      external: ['cloudflare:workers'],
+      external: ['cloudflare:workers', 'cloudflare:email'],
       conditions: ['worker', 'browser'],
       mainFields: ['browser', 'module', 'main'],
       resolveExtensions: ['.ts', '.js'],

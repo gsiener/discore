@@ -10,6 +10,9 @@ export default defineConfig({
       'cloudflare:workers': fileURLToPath(
         new URL('./src/durable-objects/cloudflare-workers.shim.ts', import.meta.url)
       ),
+      'cloudflare:email': fileURLToPath(
+        new URL('./src/api/cloudflare-email.shim.ts', import.meta.url)
+      ),
     },
   },
   test: {

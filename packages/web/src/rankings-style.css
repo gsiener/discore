@@ -1330,3 +1330,80 @@ a.rk-tab {
     box-shadow: var(--shadow-border);
   }
 }
+
+/* ---- submit results dialog ---- */
+.rk-link-btn {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+.rk-dialog {
+  border: 1px solid var(--rk-border);
+  border-radius: var(--radius-md);
+  background: var(--rk-bg);
+  color: var(--rk-text);
+  padding: 24px;
+  width: min(520px, calc(100vw - 32px));
+  box-shadow: var(--shadow-lg, 0 12px 40px rgb(0 0 0 / 0.25));
+}
+.rk-dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+.rk-dialog h2 {
+  margin: 0 0 8px;
+}
+.rk-dialog-help {
+  margin: 0 0 16px;
+  color: var(--rk-muted);
+  font-size: 14px;
+}
+.rk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex: 1;
+  font-size: 14px;
+}
+.rk-field textarea,
+.rk-field select,
+.rk-field input {
+  border: 1px solid var(--rk-border);
+  border-radius: var(--radius-md);
+  background: var(--rk-input-bg);
+  color: var(--rk-text);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 16px; /* avoids iOS zoom on focus */
+}
+.rk-field-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.rk-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.rk-dialog-status {
+  min-height: 1.4em;
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+.rk-dialog-status[data-state='ok'] { color: var(--rk-green-text); }
+.rk-dialog-status[data-state='error'] { color: var(--rk-red); }
+.rk-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.rk-toggle-primary {
+  background: var(--rk-purple);
+  border-color: var(--rk-purple);
+  color: #fff;
+}
+.rk-toggle:disabled { opacity: 0.6; cursor: default; }

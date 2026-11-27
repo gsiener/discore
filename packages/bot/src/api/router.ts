@@ -12,6 +12,7 @@ import { GameStateError } from '../durable-objects/GameState';
 import { GetAdvancedStatsResponse, GetAggregatedStatsResponse } from '@scorebot/shared';
 import { StatsCalculator } from '../services/StatsCalculator';
 import { CreateGameRequestSchema, AddEventRequestSchema, SetLineupsRequestSchema } from './validation';
+import { SubmissionRequestSchema, looksLikeBot, sendSubmissionEmail } from './submission';
 
 const JSON_HEADERS = { 'Content-Type': 'application/json' };
 
@@ -154,6 +155,10 @@ export class Router {
       else if (path === '/stats/aggregated' && request.method === 'GET') {
         response = await this.getAggregatedStats(request);
       }
+      // Public results submission (emailed to the maintainer)
+      else if (path === '/submissions' && request.method === 'POST') {
+        response = await this.submitResults(request);
+      }
       // Process WhatsApp message
       else if (path === '/whatsapp/message' && request.method === 'POST') {
         response = await this.processWhatsAppMessage(request);
@@ -180,6 +185,19 @@ export class Router {
         }
       );
     }
+  }
+
+  private async submitResults(request: Request): Promise<Response> {
+    const body = await request.json().catch(() => null);
+    const parsed = SubmissionRequestSchema.safeParse(body);
+    if (!parsed.success) {
+      return jsonError('Validation error', 400);
+    }
+    // Bots get the same success response so they learn nothing.
+    if (!looksLikeBot(parsed.data)) {
+      await sendSubmissionEmail(this.env, parsed.data);
+    }
+    return jsonResponse({ ok: true });
   }
 
   private async createGame(request: Request): Promise<Response> {

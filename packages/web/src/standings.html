@@ -22,6 +22,7 @@
         <div class="rk-nav-right">
           <input id="header-search" class="rk-search" type="search" placeholder="Search teams..." aria-label="Search teams" />
           <div class="nav-links">
+            <button id="submit-open" class="nav-link rk-link-btn" type="button">Submit results</button>
             <a href="/simulate.html" class="nav-link">Simulate</a>
             <a href="/lab.html" class="nav-link">Lab</a>
           </div>
@@ -119,6 +120,37 @@
         </div>
       </main>
     </div>
+    <dialog id="submit-dialog" class="rk-dialog" aria-labelledby="submit-title">
+      <form id="submit-form" method="dialog" novalidate>
+        <h2 id="submit-title">Submit results</h2>
+        <p class="rk-dialog-help">Know of a tournament or game that's missing? Send a link to the results or just tell us. We review everything by hand before rankings change.</p>
+        <label class="rk-field">
+          <span>Results link or details</span>
+          <textarea id="submit-message" name="message" rows="5" maxlength="4000" required placeholder="https://… or &quot;Tech beat Bard 13-9 on Oct 4 at Fall Fling&quot;"></textarea>
+        </label>
+        <div class="rk-field-row">
+          <label class="rk-field">
+            <span>Division</span>
+            <select id="submit-division" name="division">
+              <option value="">Not sure</option>
+              <option value="boys">Boys</option>
+              <option value="girls">Girls</option>
+            </select>
+          </label>
+          <label class="rk-field">
+            <span>Your email (optional)</span>
+            <input id="submit-contact" name="contact" type="text" maxlength="200" autocomplete="email" />
+          </label>
+        </div>
+        <label class="rk-hp" aria-hidden="true">Website <input id="submit-website" name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+        <p id="submit-status" class="rk-dialog-status" role="status"></p>
+        <div class="rk-dialog-actions">
+          <button type="button" id="submit-cancel" class="rk-toggle">Close</button>
+          <button type="submit" id="submit-send" class="rk-toggle rk-toggle-primary">Send</button>
+        </div>
+      </form>
+    </dialog>
     <script type="module" src="./rankings.ts"></script>
+    <script type="module" src="./submitResults.ts"></script>
   </body>
 </html>

@@ -17,6 +17,7 @@
   "license": "MIT",
   "dependencies": {
     "@scorebot/shared": "*",
+    "mimetext": "^3.0.28",
     "qrcode-terminal": "^0.12.0",
     "whatsapp-web.js": "^1.23.0",
     "zod": "^3.22.3"
