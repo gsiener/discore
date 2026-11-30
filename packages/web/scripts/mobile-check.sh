@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Screenshot every rankings view at phone width and fail on horizontal overflow.
-# Starts its own vite server on a free port and always tears it down.
+# Builds and serves the PRODUCTION bundle (CSS load order differs from dev and
+# has hidden real bugs before), on its own port, and always tears it down.
 # Usage: npm run check:mobile [-- <width> <outdir>]
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -10,7 +11,8 @@ OUT="${2:-${TMPDIR:-/tmp}/rankings-mobile}"
 PORT="${PORT:-3123}"
 mkdir -p "$OUT"
 
-npx vite --port "$PORT" --strictPort >"$OUT/vite.log" 2>&1 &
+npx vite build >"$OUT/vite.log" 2>&1 || { echo "build failed"; cat "$OUT/vite.log"; exit 2; }
+npx vite preview --port "$PORT" --strictPort >>"$OUT/vite.log" 2>&1 &
 VITE_PID=$!
 cleanup() {
   kill "$VITE_PID" 2>/dev/null

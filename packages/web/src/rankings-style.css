@@ -1577,13 +1577,13 @@ a.rk-tab {
 }
 
 @media (max-width: 640px) {
-  .rk-nav {
+  .nav.rk-nav {
     padding: 10px 0;
     margin-bottom: 12px;
     gap: 8px;
   }
 
-  .rk-nav h1 {
+  .nav.rk-nav h1 {
     font-size: 1.4rem;
   }
 
@@ -1620,7 +1620,7 @@ a.rk-tab {
      search
    Filters become one swipeable row instead of a three-row card. */
 @media (max-width: 640px) {
-  .rk-nav {
+  .nav.rk-nav {
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-areas:
@@ -1637,7 +1637,7 @@ a.rk-tab {
     display: contents;
   }
 
-  .rk-nav h1 { grid-area: brand; }
+  .nav.rk-nav h1 { grid-area: brand; }
   .rk-tabs { grid-area: tabs; }
   .rk-nav-right .nav-links {
     grid-area: links;
