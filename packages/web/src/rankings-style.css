@@ -1416,3 +1416,199 @@ a.rk-tab {
   color: #fff;
 }
 .rk-toggle:disabled { opacity: 0.6; cursor: default; }
+
+/* ---- phone layout ----
+   The desktop tables need ~900px, which forced sideways scrolling on phones.
+   Below 640px we keep only the columns that answer "who's ranked where"
+   (rank, team, rating, record) and let the table fit the screen. Everything
+   hidden here is still one tap away on the team page. */
+@media (max-width: 640px) {
+  .rk-main {
+    padding: 12px 12px 40px;
+  }
+
+  /* header: brand + tabs on one scrollable row, search full width */
+  .rk-nav-left,
+  .rk-nav-right {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .rk-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .rk-tab {
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+
+  .rk-nav-right .nav-links {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .rk-search {
+    flex: 1 1 100%;
+    width: 100%;
+    font-size: 16px; /* anything under 16px makes iOS zoom on focus */
+    padding-block: 11px;
+  }
+
+  .rk-nav-right {
+    justify-content: space-between;
+  }
+
+  /* filters: tighter card, toggles scroll sideways instead of wrapping 4 rows */
+  .rk-card {
+    padding: 8px 12px;
+    margin-bottom: 14px;
+  }
+
+  .rk-card-row {
+    gap: 8px;
+    padding: 4px 0;
+  }
+
+  .rk-select {
+    font-size: 16px;
+  }
+
+  .rk-toggle {
+    padding: 9px 14px;
+    font-size: 14px;
+    min-height: 40px;
+  }
+
+  .rk-viewtabs {
+    display: flex;
+  }
+
+  .rk-viewtab {
+    flex: 1;
+    padding: 10px 12px;
+  }
+
+  .rk-meta {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  /* tables: fit the screen */
+  .rk-table {
+    min-width: 0;
+    table-layout: auto;
+    font-size: 14px;
+  }
+
+  .rk-table th,
+  .rk-table td {
+    padding: 12px 6px;
+  }
+
+  .rk-table th {
+    font-size: 13px;
+  }
+
+  .rk-table-standings .col-rank { width: 36px; }
+  .rk-table-standings .col-team { width: auto; }
+  .rk-table-standings .col-rating { width: 84px; }
+  .rk-table-standings .col-record { width: 56px; }
+
+  /* standings: hide Δ, Trend, GP, Conf, Bids, Status */
+  .rk-table-standings col:nth-child(n + 4):not(.col-record),
+  .rk-table-standings th:nth-child(n + 4):not(:nth-child(6)),
+  .rk-table-standings td:nth-child(n + 4):not(:nth-child(6)) {
+    display: none;
+  }
+
+  /* teams: hide Status and Conf */
+  .rk-table-teams col:nth-child(2),
+  .rk-table-teams col:nth-child(6),
+  .rk-table-teams th:nth-child(2),
+  .rk-table-teams th:nth-child(6),
+  .rk-table-teams td:nth-child(2),
+  .rk-table-teams td:nth-child(6) {
+    display: none;
+  }
+
+  .rk-table-teams .col-rating { width: 64px; }
+  .rk-table-teams .col-record { width: 56px; }
+  .rk-table-teams .col-sos { width: 48px; }
+
+  /* long names wrap/truncate inside the cell rather than widening the table */
+  .rk-table td:nth-child(2),
+  .rk-table-teams td:first-child {
+    white-space: normal;
+    max-width: 0;
+    width: 100%;
+  }
+
+  .rk-rating-badge {
+    padding: 4px 8px;
+    font-size: 14px;
+  }
+
+  .rk-sd {
+    display: none;
+  }
+
+  /* tournaments */
+  .rk-results-head {
+    margin: 4px 0 12px;
+  }
+
+  .rk-tournament-header {
+    padding: 14px 14px 12px;
+  }
+
+  .rk-tournament-footer {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .rk-event-type {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 640px) {
+  .rk-nav {
+    padding: 10px 0;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+
+  .rk-nav h1 {
+    font-size: 1.4rem;
+  }
+
+  .rk-nav .nav-link {
+    padding: 8px 10px;
+  }
+
+  .rk-dialog {
+    padding: 16px;
+  }
+
+  .rk-dialog .rk-field-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .rk-dialog input,
+  .rk-dialog select,
+  .rk-dialog textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .rk-results-head .rk-toggle {
+    white-space: nowrap;
+  }
+}
