@@ -1612,3 +1612,95 @@ a.rk-tab {
     white-space: nowrap;
   }
 }
+
+/* ---- compact phone header + filters (overrides the block above) ----
+   Header becomes three short rows instead of five:
+     brand · links · theme
+     view tabs
+     search
+   Filters become one swipeable row instead of a three-row card. */
+@media (max-width: 640px) {
+  .rk-nav {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "brand links theme"
+      "tabs tabs tabs"
+      "search search search";
+    align-items: center;
+    gap: 4px 8px;
+  }
+
+  /* let the grouping wrappers dissolve so the pieces can be placed directly */
+  .rk-nav-left,
+  .rk-nav-right {
+    display: contents;
+  }
+
+  .rk-nav h1 { grid-area: brand; }
+  .rk-tabs { grid-area: tabs; }
+  .rk-nav-right .nav-links {
+    grid-area: links;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+  }
+  .rk-icon-btn { grid-area: theme; }
+  .rk-search { grid-area: search; padding-block: 9px; }
+
+  .rk-nav .nav-link {
+    font-size: 13px;
+    padding: 8px 7px;
+    white-space: nowrap;
+  }
+
+  .rk-icon-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .rk-tab {
+    padding: 8px 12px;
+  }
+
+  /* filters: bare, swipeable row; right edge fades to hint there's more */
+  .rk-card {
+    box-shadow: none;
+    padding: 0;
+    margin: 0 -12px 12px;
+    background: transparent;
+  }
+
+  .rk-card-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px 12px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+
+  .rk-card-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rk-card-row > * {
+    flex: none;
+  }
+
+  .rk-seg {
+    padding: 7px 14px;
+  }
+
+  .rk-select {
+    padding: 8px 10px;
+  }
+
+  .rk-toggle {
+    white-space: nowrap;
+    min-height: 38px;
+  }
+
+  .rk-meta {
+    margin-bottom: 10px;
+  }
+}
